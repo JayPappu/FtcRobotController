@@ -110,7 +110,7 @@ public class StageOneAuto extends OpMode
          * We do the same for our launcher state machine, setting it to IDLE before we use it later.
          */
         autonomousState = AutonomousState.DRIVE;
-
+        //YOOOOOOOOOOOO HERE IS WHERE AUTONOMOUSSTATE IS FIRST ASSIGNED, ITS HERE, TYPE PINEAPPLE TO FIND ME
 
         /*
          * Initialize the hardware variables. Note that the strings used here as parameters
@@ -196,7 +196,9 @@ public class StageOneAuto extends OpMode
     }
 
     /*
-     * This code runs REPEATEDLY after the driver hits START but before they hit STOP.
+     * This code runs REPEATEDLY after the driver hits START but before they hit STOP.  THE ONE BELOW |
+     *                                                                                                |
+     *                                                                                                V
      */
     @Override
     public void loop() {
@@ -210,20 +212,18 @@ public class StageOneAuto extends OpMode
          * we know our enum isn't reflecting a different state.
          */
         switch (autonomousState) {
-//            case LAUNCH:
-//                RobotLog.ii("TEAM DEBUG", "Inside Case LAUNCH");
-//
-//                launch(true);
-//                if(autoTimer.seconds() > 10){
-//                    launch(false);
-//                    intakePower = 0;
-//                    autonomousState = AutonomousState.COMPLETE;
-//                    RobotLog.ii("TEAM DEBUG", "Inside Case Launch end of IF");
-//
-//                }
-//                RobotLog.ii("TEAM DEBUG", "Inside Case Launch End");
-//
-//                break;
+           case LAUNCH:
+                RobotLog.ii("TEAM DEBUG", "Inside Case LAUNCH");
+
+                launch(true);
+                if(autoTimer.seconds() > 10){
+                    launch(false);
+                    intakePower = 0;
+                    autonomousState = AutonomousState.COMPLETE;
+                    RobotLog.ii("TEAM DEBUG", "Inside Case Launch end of IF");
+
+                }            RobotLog.ii("TEAM DEBUG", "Inside Case Launch End");
+                break;
             case DRIVE:
                 // If +120  robot moves backward.
                 // If -120  robot moves forward.
@@ -232,7 +232,7 @@ public class StageOneAuto extends OpMode
                 if(drive(DRIVE_SPEED, 180, DistanceUnit.MM, 2)){
 
                     RobotLog.ii("TEAM DEBUG", "Inside Case Drive");
-                    autonomousState = AutonomousState.COMPLETE;
+                    autonomousState = AutonomousState.LAUNCH;
                 }
 
                 break;
@@ -255,14 +255,14 @@ public class StageOneAuto extends OpMode
 
         intake.setPower(intakePower);
 
-        /*
+        /*i
          * Here is our telemetry that keeps us informed of what is going on in the robot. Since this
          * part of the code exists outside of our switch statement, it will run once every loop.
          * No matter what state our robot is in. This is the huge advantage of using state machines.
          * We can have code inside of our state machine that runs only when necessary, and code
          * after the last "case" that runs every loop. This means we can avoid a lot of
          * "copy-and-paste" that non-state machine autonomous routines fall into.
-         *
+         ****************************************************
          */
         telemetry.addData("AutoState", autonomousState);
         telemetry.addData("Motor Current Positions", "left (%d), right (%d)",
